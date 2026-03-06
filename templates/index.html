@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather App</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>Weather Lookup</h1>
+
+        <form method="POST" action="/">
+            <div class="search-box">
+                <input
+                    type="text"
+                    name="city"
+                    placeholder="Enter a city name…"
+                    required
+                    maxlength="100"
+                    autofocus
+                >
+                <button type="submit">Search</button>
+            </div>
+        </form>
+
+        {% if error %}
+        <div class="error">{{ error }}</div>
+        {% endif %}
+
+        {% if weather %}
+        <div class="weather-card">
+            <h2>{{ weather.city }}, {{ weather.country }}</h2>
+            <div class="icon">{{ weather.icon }}</div>
+            <div class="temp">{{ weather.temp }}°C</div>
+            <div class="description">{{ weather.description }}</div>
+            <div class="details">
+                <span>💧 Humidity: {{ weather.humidity }}%</span>
+                <span>💨 Wind: {{ weather.wind }} m/s</span>
+            </div>
+        </div>
+        {% endif %}
+    </div>
+</body>
+</html>
